@@ -1,0 +1,32 @@
+{
+  "title": "Love Letter 1",
+  "description": "",
+  "head": "<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+  "htmlAttrs": "lang=\"en\" class=\"\"",
+  "tags": [],
+  "activeEditor": "markup",
+  "markup": {
+    "language": "html",
+    "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\" />\n<title>Love Letter with Heart Texts</title>\n<style>\n  body {\n    position: relative;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    height: 100vh;\n    margin: 0;\n    background: linear-gradient(to bottom, #FCF5EE, #FFD3D5);\n    font-family: 'Brush Script MT', cursive, serif;\n    overflow: hidden; /* To hide overflowing hearts */\n  }\n\n  /* Hearts container */\n  .hearts-container {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 100%;\n    pointer-events: none; /* So hearts don't block clicks */\n    overflow: hidden;\n  }\n\n  /* Heart text styles and animation */\n  .heart-text {\n    position: absolute;\n    font-size: 50px;\n    color: #EE6983;\n    opacity: 0.5;\n    pointer-events: none;\n    transform-origin: center;\n    animation: popAndMove 20s linear forwards;\n  }\n\n  /* Keyframes for popping out and rotating slowly */\n  @keyframes popAndMove {\n    0% {\n      transform: translate(0, 0) rotate(0deg);\n      opacity: 0;\n    }\n    10% {\n      opacity: 0.5;\n    }\n    20% {\n      transform: translate(var(--x), var(--y)) rotate(var(--rotation));\n      opacity: 0.5;\n    }\n    100% {\n      transform: translate(var(--xEnd), var(--yEnd)) rotate(calc(var(--rotation) + 720deg));\n      opacity: 0;\n    }\n  }\n\n  /* Style for the letter box with fade-in effect */\n  .letter-box {\n    background-color: #FCF5EE;\n    padding: 40px 30px;\n    max-width: 700px;\n    box-shadow: 5px 5px 15px #EE6983;\n    border-radius: 10px;\n    position: relative;\n    z-index: 1; /* Ensure it stays above hearts */\n    opacity: 0; /* Start transparent */\n    animation: fadeIn 2s ease-in forwards; /* Fade in over 2 seconds */\n  }\n\n  /* Fade-in keyframes */\n  @keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n  }\n\n  /* Text style */\n  .letter-text {\n    font-size: 24px;\n    font-family: 'Brush Script MT', cursive, serif;\n    line-height: 1.5;\n    text-align: center;\n    color: #EE6983;\n    font-weight: bold;\n  }\n</style>\n</head>\n<body>\n<div class=\"hearts-container\" id=\"heartsContainer\"></div>\n<div class=\"letter-box\">\n  <div class=\"letter-text\">\n    And most importantly, you’re the person of my dreams. You’re kind, loyal, strong and loving. No matter how advance technology may get, no amount of code can express the love I have for you. With all of my heart, I love you so much. Happy Valentines!\n  </div>\n</div>\n\n<script>\n  const container = document.getElementById('heartsContainer');\n\n  function randRange(min, max) {\n    return Math.random() * (max - min) + min;\n  }\n\n  function createHeart() {\n    const heart = document.createElement('div');\n    heart.className = 'heart-text';\n    heart.innerText = '♥︎';\n\n    // Random starting position\n    heart.style.top = randRange(0, 100) + '%';\n    heart.style.left = randRange(0, 100) + '%';\n\n    // Random end position\n    heart.style.setProperty('--x', randRange(-50, 50) + 'px');\n    heart.style.setProperty('--y', randRange(-50, 50) + 'px');\n    heart.style.setProperty('--xEnd', randRange(-200, 200) + 'px');\n    heart.style.setProperty('--yEnd', randRange(-200, 200) + 'px');\n\n    // Random rotation\n    const rotation = randRange(0, 360);\n    heart.style.setProperty('--rotation', rotation + 'deg');\n\n    // Random duration for slow movement\n    const duration = randRange(15, 25);\n    heart.style.animationDuration = duration + 's';\n\n    // Append to container\n    container.appendChild(heart);\n\n    // Remove after animation\n    setTimeout(() => {\n      if (container.contains(heart)) {\n        container.removeChild(heart);\n      }\n    }, duration * 1000);\n  }\n\n  // Generate hearts at intervals\n  setInterval(createHeart, 500); // Every 0.5 seconds\n</script>\n</body>\n</html>"
+  },
+  "style": {
+    "language": "css",
+    "content": ""
+  },
+  "script": {
+    "language": "javascript",
+    "content": ""
+  },
+  "stylesheets": [],
+  "scripts": [],
+  "cssPreset": "",
+  "processors": [],
+  "customSettings": {},
+  "imports": {},
+  "types": {},
+  "tests": {
+    "language": "typescript",
+    "content": ""
+  },
+  "version": "48"
+}
